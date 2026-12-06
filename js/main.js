@@ -4,3 +4,6 @@ import './upload-form.js';
 
 const photos = generatePhotos();
 renderThumbnails(photos);
+
+const photos = generatePhotos();
+renderThumbnails(photos);
