@@ -1,9 +1,15 @@
-import { generatePhotos } from './data.js';
+import { getData } from './api.js';
 import { renderThumbnails } from './render-thumbnails.js';
+import { showDataErrorMessage } from './data-error.js';
 import './upload-form.js';
 
-const photos = generatePhotos();
-renderThumbnails(photos);
+const loadPhotos = async () => {
+  try {
+    const photos = await getData();
+    renderThumbnails(photos);
+  } catch (error) {
+    showDataErrorMessage();
+  }
+};
 
-const photos = generatePhotos();
-renderThumbnails(photos);
+loadPhotos();

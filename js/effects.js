@@ -6,7 +6,7 @@ const effectsList = document.querySelector('.effects__list');
 
 // Настройки для каждого эффекта
 const EFFECTS = {
-  none: { min: 0, max: 100, step: 1, style: '', unit: '' }, // Оригинал
+  none: { min: 0, max: 100, step: 1, style: '', unit: '' },
   chrome: { min: 0, max: 1, step: 0.1, style: 'grayscale', unit: '' },
   sepia: { min: 0, max: 1, step: 0.1, style: 'sepia', unit: '' },
   marvin: { min: 0, max: 100, step: 1, style: 'invert', unit: '%' },
@@ -31,7 +31,7 @@ noUiSlider.create(sliderElement, {
 // Применение эффекта при движении ползунка
 sliderElement.noUiSlider.on('update', () => {
   const value = sliderElement.noUiSlider.get();
-  effectLevelInput.value = value; // Записываем в скрытое поле
+  effectLevelInput.value = value;
 
   const effect = EFFECTS[currentEffect];
   if (currentEffect !== 'none') {
@@ -44,11 +44,10 @@ const setEffect = (effectName) => {
   currentEffect = effectName;
   const effect = EFFECTS[effectName];
 
-  // Сбрасываем стили
   imagePreview.style.filter = '';
 
   if (effectName === 'none') {
-    effectLevelContainer.classList.add('hidden'); // Скрываем слайдер для "Оригинала"
+    effectLevelContainer.classList.add('hidden');
     return;
   }
 
@@ -80,5 +79,4 @@ export const resetEffects = () => {
   document.querySelector('#effect-none').checked = true;
 };
 
-// Инициализация при старте
 resetEffects();

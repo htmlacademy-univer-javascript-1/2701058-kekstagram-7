@@ -11,7 +11,7 @@ const COMMENTS_PER_PORTION = 5;
 
 let currentPhotoComments = []; // Все комментарии текущей фотографии
 let shownCommentsCount = 0;    // Сколько уже показано
-
+let isInitialized = false;
 // Создание одного элемента списка комментариев
 const createCommentElement = (comment) => {
   const li = document.createElement('li');
@@ -101,6 +101,10 @@ export const openBigPicture = (photo) => {
 
   // 6. Слушатели
   document.addEventListener('keydown', onDocumentKeydown);
-  commentsLoader.addEventListener('click', loadMoreComments);
-  closeButton.addEventListener('click', closeBigPicture);
+
+  if (!isInitialized) {
+    commentsLoader.addEventListener('click', loadMoreComments);
+    closeButton.addEventListener('click', closeBigPicture);
+    isInitialized = true;
+  }
 };

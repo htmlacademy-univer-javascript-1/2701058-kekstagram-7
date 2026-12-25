@@ -34,5 +34,4 @@ biggerButton.addEventListener('click', () => {
   }
 });
 
-// Инициализация при загрузке страницы
 resetScale();

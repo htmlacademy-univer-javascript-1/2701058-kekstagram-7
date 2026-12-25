@@ -7,7 +7,7 @@ const renderThumbnail = (photo) => {
   const img = thumbnail.querySelector('.picture__img');
   const likes = thumbnail.querySelector('.picture__likes');
   const comments = thumbnail.querySelector('.picture__comments');
-  const pictureLink = thumbnail.querySelector('.picture'); // Ссылка <a class="picture">
+  const pictureLink = thumbnail.querySelector('.picture');
 
   img.src = photo.url;
   img.alt = photo.description;
