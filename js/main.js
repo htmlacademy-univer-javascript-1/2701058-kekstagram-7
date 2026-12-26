@@ -1,4 +1,3 @@
-// js/main.js
 import { getData } from './api.js';
 import { renderThumbnails } from './render-thumbnails.js';
 import { showDataErrorMessage } from './data-error.js';

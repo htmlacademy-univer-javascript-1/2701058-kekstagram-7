@@ -3,7 +3,6 @@ import { resetEffects } from './effects.js';
 import { sendData } from './api.js';
 import { showMessage } from './messages.js';
 
-
 const uploadForm = document.querySelector('.img-upload__form');
 const fileInput = uploadForm.querySelector('.img-upload__input');
 const overlay = uploadForm.querySelector('.img-upload__overlay');
@@ -12,6 +11,11 @@ const submitButton = uploadForm.querySelector('.img-upload__submit');
 
 const hashtagsInput = uploadForm.querySelector('.text__hashtags');
 const descriptionInput = uploadForm.querySelector('.text__description');
+
+const previewImage = uploadForm.querySelector('.img-upload__preview img');
+
+const DEFAULT_PREVIEW = 'img/upload-default-image.jpg';
+const FILE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
 // Настройка Pristine
 const pristine = new Pristine(uploadForm, {
@@ -27,7 +31,6 @@ const MAX_DESCRIPTION_LENGTH = 140;
 
 const getHashtags = (value) =>
   value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-
 
 const validateHashtagFormat = (value) => {
   if (!value.trim()) {
@@ -51,10 +54,8 @@ const validateHashtagsUnique = (value) => {
   return new Set(tags).size === tags.length;
 };
 
-// Валидатор комментария
 const validateDescription = (value) => value.length <= MAX_DESCRIPTION_LENGTH;
 
-// Привязываем валидаторы
 pristine.addValidator(
   hashtagsInput,
   validateHashtagFormat,
@@ -90,16 +91,15 @@ function closeForm() {
   uploadForm.reset();
   pristine.reset();
 
-  // Сбрасываем масштаб и эффекты
   resetScale();
   resetEffects();
 
   fileInput.value = '';
+  previewImage.src = DEFAULT_PREVIEW;
 
   document.removeEventListener('keydown', onEscKeyDown);
 }
 
-// Закрытие по Esc
 function onEscKeyDown(evt) {
   if (evt.key === 'Escape') {
     evt.preventDefault();
@@ -107,17 +107,29 @@ function onEscKeyDown(evt) {
   }
 }
 
-// Открытие формы при выборе файла
+// Открытие формы и показ выбранной фотографии
 fileInput.addEventListener('change', () => {
-  overlay.classList.remove('hidden');
-  document.body.classList.add('modal-open');
-  document.addEventListener('keydown', onEscKeyDown);
+  const file = fileInput.files[0];
+
+  if (!file || !FILE_TYPES.includes(file.type)) {
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.addEventListener('load', () => {
+    previewImage.src = reader.result;
+
+    overlay.classList.remove('hidden');
+    document.body.classList.add('modal-open');
+    document.addEventListener('keydown', onEscKeyDown);
+  });
+
+  reader.readAsDataURL(file);
 });
 
-// Кнопка «Закрыть»
 cancelButton.addEventListener('click', closeForm);
 
-// Отправка формы (AJAX)
 uploadForm.addEventListener('submit', async (evt) => {
   evt.preventDefault();
 
@@ -141,7 +153,6 @@ uploadForm.addEventListener('submit', async (evt) => {
   }
 });
 
-// Запрет закрытия по Esc при фокусе в полях ввода
 hashtagsInput.addEventListener('keydown', (evt) => {
   if (evt.key === 'Escape') {
     evt.stopPropagation();
