@@ -14,9 +14,8 @@ const renderThumbnail = (photo) => {
   likes.textContent = photo.likes;
   comments.textContent = photo.comments.length;
 
-  // Добавляем обработчик клика.
   pictureLink.addEventListener('click', (evt) => {
-    evt.preventDefault(); // Отменяем переход по ссылке (href="#")
+    evt.preventDefault();
     openBigPicture(photo);
   });
 
@@ -26,6 +25,9 @@ const renderThumbnail = (photo) => {
 export const renderThumbnails = (photos) => {
   const picturesContainer = document.querySelector('.pictures');
   const fragment = document.createDocumentFragment();
+
+  // Удаляем ранее отрисованные миниатюры
+  picturesContainer.querySelectorAll('.picture').forEach((el) => el.remove());
 
   photos.forEach((photo) => {
     fragment.append(renderThumbnail(photo));

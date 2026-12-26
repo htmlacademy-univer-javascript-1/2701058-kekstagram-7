@@ -26,4 +26,3 @@ export const showDataErrorMessage = () => {
   document.addEventListener('keydown', onKeyDown);
   document.body.append(errorSection);
 };
-
