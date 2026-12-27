@@ -33,9 +33,12 @@ const createCommentElement = (comment) => {
 };
 
 // Обновление текста счётчика "X из Y комментариев"
+const shownCountElement = bigPicture.querySelector('.social__comment-shown-count');
+const totalCountElement = bigPicture.querySelector('.social__comment-total-count');
+
 const updateCommentsCount = () => {
-  const total = currentPhotoComments.length;
-  commentCountBlock.innerHTML = `${shownCommentsCount} из <span class="comments-count">${total}</span> комментариев`;
+  shownCountElement.textContent = shownCommentsCount;
+  totalCountElement.textContent = currentPhotoComments.length;
 };
 
 // Функция для загрузки новой порции комментариев

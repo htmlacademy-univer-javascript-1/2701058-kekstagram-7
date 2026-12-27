@@ -7,13 +7,14 @@ const filtersContainer = document.querySelector('.img-filters');
 const filtersForm = document.querySelector('.img-filters__form');
 const filterButtons = filtersForm.querySelectorAll('.img-filters__button');
 
-const filterDefault = document.querySelector('#filter-default');
-const filterRandom = document.querySelector('#filter-random');
-const filterDiscussed = document.querySelector('#filter-discussed');
+const FILTER_BY_ID = {
+  'filter-default': 'default',
+  'filter-random': 'random',
+  'filter-discussed': 'discussed',
+};
 
 let originalPhotos = [];
 
-// Утилиты
 
 // Получить N случайных уникальных элементов
 const getRandomUniquePhotos = (photos, count) => {
@@ -33,6 +34,7 @@ const FILTERS = {
   discussed: (photos) => sortByComments(photos),
 };
 
+// Debounce
 
 const debounce = (fn, delay) => {
   let timerId;
@@ -50,15 +52,14 @@ const setActiveButton = (activeButton) => {
   });
 };
 
-// Обработчик переключения фильтра
+// Отрисовка с debounce
 
-const applyFilter = (filterName, button) => {
-  setActiveButton(button);
+const renderByFilter = (filterName) => {
   const filtered = FILTERS[filterName](originalPhotos);
   renderThumbnails(filtered);
 };
 
-const debouncedApplyFilter = debounce(applyFilter, DEBOUNCE_DELAY);
+const debouncedRender = debounce(renderByFilter, DEBOUNCE_DELAY);
 
 // Инициализация
 
@@ -70,14 +71,15 @@ export const initFilters = (photos) => {
 
   filtersForm.addEventListener('click', (evt) => {
     const button = evt.target.closest('.img-filters__button');
-    if (button) {
-      if (button === filterDefault) {
-        debouncedApplyFilter('default', button);
-      } else if (button === filterRandom) {
-        debouncedApplyFilter('random', button);
-      } else if (button === filterDiscussed) {
-        debouncedApplyFilter('discussed', button);
-      }
+    if (!button) {
+      return;
+    }
+
+    setActiveButton(button);
+
+    const filterName = FILTER_BY_ID[button.id];
+    if (filterName) {
+      debouncedRender(filterName);
     }
   });
 };

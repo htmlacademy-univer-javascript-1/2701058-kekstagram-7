@@ -13,9 +13,12 @@ const hashtagsInput = uploadForm.querySelector('.text__hashtags');
 const descriptionInput = uploadForm.querySelector('.text__description');
 
 const previewImage = uploadForm.querySelector('.img-upload__preview img');
+const effectPreviews = uploadForm.querySelectorAll('.effects__preview');
 
 const DEFAULT_PREVIEW = 'img/upload-default-image.jpg';
 const FILE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+
+let previewObjectUrl = null;
 
 // Настройка Pristine
 const pristine = new Pristine(uploadForm, {
@@ -95,7 +98,14 @@ function closeForm() {
   resetEffects();
 
   fileInput.value = '';
+  if (previewObjectUrl) {
+    URL.revokeObjectURL(previewObjectUrl);
+    previewObjectUrl = null;
+  }
   previewImage.src = DEFAULT_PREVIEW;
+  effectPreviews.forEach((preview) => {
+    preview.style.backgroundImage = '';
+  });
 
   document.removeEventListener('keydown', onEscKeyDown);
 }
@@ -115,17 +125,20 @@ fileInput.addEventListener('change', () => {
     return;
   }
 
-  const reader = new FileReader();
+  if (previewObjectUrl) {
+    URL.revokeObjectURL(previewObjectUrl);
+  }
 
-  reader.addEventListener('load', () => {
-    previewImage.src = reader.result;
+  previewObjectUrl = URL.createObjectURL(file);
+  previewImage.src = previewObjectUrl;
 
-    overlay.classList.remove('hidden');
-    document.body.classList.add('modal-open');
-    document.addEventListener('keydown', onEscKeyDown);
+  effectPreviews.forEach((preview) => {
+    preview.style.backgroundImage = `url(${previewObjectUrl})`;
   });
 
-  reader.readAsDataURL(file);
+  overlay.classList.remove('hidden');
+  document.body.classList.add('modal-open');
+  document.addEventListener('keydown', onEscKeyDown);
 });
 
 cancelButton.addEventListener('click', closeForm);
